@@ -63,7 +63,7 @@ test.describe("Список рецептів", () => {
     // Скидаємо фільтри
     await resetButton.click();
 
-    // Перевіряємо відновлення списку рецептів
+    
     // Використовуємо getByRole для кнопок, оскільки він знаходить елементи за їхньою роллю та доступною назвою.
     await page.getByRole("button", { name: "Filters" }).click();
     await expect(resetButton).toBeDisabled();
