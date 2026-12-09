@@ -52,6 +52,7 @@ test.describe("Список рецептів", () => {
     await expect(resetButton).toBeDisabled();
 
     // Обираємо категорію Chicken
+    // Використовуємо getByText з exact: true, щоб знаходити точний текст категорії та уникати часткових збігів.
     await page.getByText("Category", { exact: true }).click();
     await page.getByText("Chicken", { exact: true }).click();
 
@@ -63,6 +64,7 @@ test.describe("Список рецептів", () => {
     await resetButton.click();
 
     // Перевіряємо відновлення списку рецептів
+    // Використовуємо getByRole для кнопок, оскільки він знаходить елементи за їхньою роллю та доступною назвою.
     await page.getByRole("button", { name: "Filters" }).click();
     await expect(resetButton).toBeDisabled();
   });
